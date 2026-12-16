@@ -1,0 +1,69 @@
+#include <string>
+#include <iostream>
+
+using namespace std;
+
+class player {
+
+    public: 
+        std::string name;
+        int health{};
+        int attack{};
+
+        player() = default;
+        player(std::string Inname, int Inhealth, int Inattack);
+        virtual ~player() = default;
+
+        void insertname();
+        void inserthealth();
+        void insertattack();
+        
+        void printstats();
+
+};
+
+player::player(std::string Inname, int Inhealth, int Inattack){
+    name = Inname;
+    health = Inhealth;
+    attack = Inattack;
+}
+
+void player::insertname(){
+
+    cout << "insert your name:";
+    getline(std::cin >> std::ws, name);
+}
+
+void player::inserthealth(){
+    cout << "insert your health: ";
+    cin >> health;
+}
+
+void player::insertattack(){
+    cout << "insert your attack: ";
+    cin >> attack;
+    cout << "\n";
+}
+
+void player::printstats(){
+
+    cout << "Player Stats:\n";
+    cout << "Name: " << name << "\n";
+    cout << "health: " << health << "\n";
+    cout << "Attack: " << attack << "\n";
+    
+}
+
+int main(){
+    player p;
+
+    for(int i = 0; i < 2; i++){
+        p.insertname();
+        p.inserthealth();
+        p.insertattack();
+        p.printstats();
+    }
+    
+
+    return 0;
+}
