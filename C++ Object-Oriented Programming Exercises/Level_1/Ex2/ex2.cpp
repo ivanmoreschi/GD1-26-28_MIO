@@ -9,8 +9,8 @@ class player {
         std::string name;
         int health{};
         int attack{};
-        int positionX{0};
-        int positionY{0};
+        int positionX;
+        int positionY;
 
         player() = default;
         player(std::string Inname, int Inhealth, int Inattack);
@@ -58,36 +58,8 @@ void player::printstats(){
     
 }
 void player::Move(int x, int y) {
-    positionX = x;
-    positionY = y;
-
-    char input;
-    cout << "Usa w/a/s/d per muoverti (q per uscire): ";
-    cin >> input;
-
-    while(input != 'q') {
-        switch(input) {
-            case 'w':
-                positionY++;
-                break;
-            case 's':
-                positionY--;
-                break;
-            case 'a':
-                positionX--;
-                break;
-            case 'd':
-                positionX++;
-                break;
-            default:
-                cout << "Invalid input\n";
-                break; 
-        }
-        
-        printposition(); 
-        
-        cin >> input;    
-    }
+    positionX += x;
+    positionY += y;
 }
 
 
@@ -110,7 +82,7 @@ int main() {
     }
 
     
-    p[0].Move(0, 0);
+    p[0].printposition();
 
     return 0;
 }
