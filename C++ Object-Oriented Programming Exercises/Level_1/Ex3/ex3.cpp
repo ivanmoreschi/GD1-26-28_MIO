@@ -26,10 +26,19 @@ class player {
         void Move(int x, int y);
         void printposition();
 
-        int gethealth() const;
-        void sethealth(int value);
-        int getname() const;
-        void setname(const std::string value);
+        int gethealth() const {return health;};
+        void sethealth(int value){
+            if(value < 0 || value > 100){
+                cout << "health must be between 0 and 100\n";
+                return;
+            }else{
+                health = value;
+            }
+        }
+        std::string getname() const {return name;};
+        void setname(const std::string value){
+            name = value;
+        }
 
 };
 
@@ -74,16 +83,28 @@ void player::printposition(){
 
     cout << "Player Position: (" << positionX << ", " << positionY << ")\n";
 
-}   
+}
+
+
 
 int main() {
     player p[2]; 
 
+    std::string name;
+    int health;
+
     
     for(int i = 0; i < 2; i++) {
         cout << "\n--- stats both players " << i + 1 << " ---\n";
-        p[i].insertname();
-        p[i].inserthealth();
+
+        cout << "Inserisci nome: ";
+        cin >> name;
+        p[i].setname(name); 
+
+        cout << "Inserisci vita: ";
+        cin >> health;
+        p[i].sethealth(health); 
+
         p[i].insertattack();
         p[i].printstats();
     }
