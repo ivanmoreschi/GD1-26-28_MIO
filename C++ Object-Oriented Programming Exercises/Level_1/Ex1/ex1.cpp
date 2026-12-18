@@ -55,15 +55,20 @@ void player::printstats(){
 }
 
 int main(){
-    player p;
-
-    for(int i = 0; i < 2; i++){
-        p.insertname();
-        p.inserthealth();
-        p.insertattack();
-        p.printstats();
-    }
     
+   player p[2]; 
+
+    
+    for(int i = 0; i < 2; i++) {
+        cout << "\n--- stats both players " << i + 1 << " ---\n";
+        p[i].insertname();
+        p[i].inserthealth();
+        p[i].insertattack();
+        p[i].printstats();
+    }
+
+    
+    p[0].printposition();
 
     return 0;
 }
